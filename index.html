@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VotaConfetti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora aurora-left"></div>
+    <div class="aurora aurora-right"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Degustazione pre-matrimonio</p>
+        <h1>VotaConfetti</h1>
+        <p>
+          Inserisci i gusti, registra i voti di amici e parenti e ottieni subito la
+          classifica finale dei confetti migliori.
+        </p>
+      </header>
+
+      <section class="panel panel-grid">
+        <article class="card">
+          <h2>Nuovo gusto</h2>
+          <form id="flavor-form" class="stack">
+            <label for="flavor-name">Nome gusto</label>
+            <div class="inline-form">
+              <input id="flavor-name" name="flavorName" placeholder="Es. Cioccolato fondente" required />
+              <button type="submit">Aggiungi</button>
+            </div>
+          </form>
+          <ul id="flavor-list" class="pill-list"></ul>
+        </article>
+
+        <article class="card">
+          <h2>Nuova persona</h2>
+          <form id="person-form" class="stack">
+            <label for="person-name">Nome persona</label>
+            <div class="inline-form">
+              <input id="person-name" name="personName" placeholder="Es. Sara" required />
+              <button type="submit">Aggiungi</button>
+            </div>
+          </form>
+          <ul id="person-list" class="pill-list"></ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Votazioni</h2>
+          <button id="reset-ratings" class="ghost-button" type="button">Azzera voti</button>
+        </div>
+        <p class="hint">Scala consigliata: da 1 a 10. Puoi modificare i voti in qualsiasi momento.</p>
+        <div class="table-wrap">
+          <table id="rating-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Classifica finale</h2>
+        <ol id="ranking-list" class="ranking-list"></ol>
+      </section>
+    </main>
+
+    <template id="pill-template">
+      <li class="pill-item">
+        <span></span>
+        <button type="button" class="delete-pill" aria-label="Rimuovi">x</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
